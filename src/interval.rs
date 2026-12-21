@@ -1,13 +1,13 @@
-use crate::tnum::{Tnum, is_member, tnum_step};
+use crate::tnum::Tnum;
 
 pub fn interval_intersects_tnum(l: u64, r: u64, t: Tnum) -> bool {
     if l > r || l > (t.v | t.m) {
         return false;
     }
-    if is_member(l, t) {
+    if t.is_member(l) {
         return true;
     }
-    tnum_step(t, l) <= r
+    t.step(l) <= r
 }
 
 #[cfg(test)]
@@ -21,7 +21,7 @@ mod tests {
                 let t = Tnum { v, m };
                 for l in 0u64..=20 {
                     for r in 0u64..=20 {
-                        let expected = (l..=r).any(|x| is_member(x, t));
+                        let expected = (l..=r).any(|x| t.is_member(x));
                         assert_eq!(
                             interval_intersects_tnum(l, r, t),
                             expected,
